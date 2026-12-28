@@ -1,30 +1,34 @@
 package com.thomazperez;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
+import java.io.IOException;
 
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * JavaFX App
  */
 public class App extends Application {
 
-    @Override
-    public void start(Stage stage) {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
-
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-        var scene = new Scene(new StackPane(label), 640, 480);
-        stage.setScene(scene);
-        stage.show();
+  @Override
+  public void start(Stage stage) {
+    try {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/thomazperez/gui/MainView.fxml"));
+      Parent parent = loader.load();
+      Scene mainScene = new Scene(parent);
+      stage.setScene(mainScene);
+      stage.setTitle("Sample JavaFX application");
+      stage.show();
+    } catch (IOException e) {
+      e.printStackTrace();
     }
+  }
 
-    public static void main(String[] args) {
-        launch();
-    }
+  public static void main(String[] args) {
+    launch();
+  }
 
 }
