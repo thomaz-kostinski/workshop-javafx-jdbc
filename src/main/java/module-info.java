@@ -1,9 +1,11 @@
 module com.thomazperez {
   requires javafx.controls;
   requires javafx.fxml;
+  requires java.sql;
 
   opens com.thomazperez to javafx.fxml;
   opens com.thomazperez.gui to javafx.fxml;
 
   exports com.thomazperez;
+  exports com.thomazperez.gui;
 }
