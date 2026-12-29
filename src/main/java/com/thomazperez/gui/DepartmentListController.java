@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.thomazperez.App;
+import com.thomazperez.gui.listeners.DataChangeListener;
 import com.thomazperez.gui.util.Alerts;
 import com.thomazperez.gui.util.Utils;
 import com.thomazperez.model.entities.Department;
@@ -30,7 +31,7 @@ import javafx.stage.Stage;
 /**
  * DepartmentListController
  */
-public class DepartmentListController implements Initializable {
+public class DepartmentListController implements Initializable, DataChangeListener {
 
   private DepartmentService departmentService;
 
@@ -88,6 +89,7 @@ public class DepartmentListController implements Initializable {
       DepartmentFormController controller = loader.getController();
       controller.setDepartment(obj);
       controller.setDepartmentService(new DepartmentService());
+      controller.subscribeDataChangeListener(this);
       controller.updateFormData();
 
       Stage dialogStage = new Stage();
@@ -101,5 +103,10 @@ public class DepartmentListController implements Initializable {
     } catch (IOException e) {
       Alerts.showAlert("IO Exception", "Error loading view", e.getMessage(), AlertType.ERROR);
     }
+  }
+
+  @Override
+  public void onDataChanged() {
+    updateTableView();
   }
 }
