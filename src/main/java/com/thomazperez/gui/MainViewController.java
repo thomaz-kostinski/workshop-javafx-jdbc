@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 import com.thomazperez.App;
 import com.thomazperez.gui.util.Alerts;
 import com.thomazperez.model.services.DepartmentService;
+import com.thomazperez.model.services.SellerService;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,7 +34,11 @@ public class MainViewController implements Initializable {
 
   @FXML
   public void onMenuItemSellerAction() {
-    System.out.println("onMenuItemSellerAction");
+    loadView("/com/thomazperez/gui/SellerList.fxml", (SellerListController controller) -> {
+      controller.setSellerService(new SellerService());
+      controller.updateTableView();
+    });
+
   }
 
   @FXML
