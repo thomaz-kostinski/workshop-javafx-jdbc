@@ -2,9 +2,6 @@ package com.thomazperez.model.entities;
 
 import java.io.Serializable;
 
-/**
- * Department
- */
 public class Department implements Serializable {
 
   private static final long serialVersionUID = 1L;

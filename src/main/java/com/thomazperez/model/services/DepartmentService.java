@@ -1,8 +1,9 @@
 package com.thomazperez.model.services;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import com.thomazperez.model.dao.DaoFactory;
+import com.thomazperez.model.dao.DepartmentDao;
 import com.thomazperez.model.entities.Department;
 
 /**
@@ -10,11 +11,9 @@ import com.thomazperez.model.entities.Department;
  */
 public class DepartmentService {
 
+  private DepartmentDao dao = DaoFactory.createDepartmentDao();
+
   public List<Department> findAll() {
-    List<Department> list = new ArrayList<>();
-    list.add(new Department(1, "Books"));
-    list.add(new Department(2, "Computers"));
-    list.add(new Department(3, "Electronics"));
-    return list;
+    return dao.findAll();
   }
 }
