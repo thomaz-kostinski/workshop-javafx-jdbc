@@ -13,6 +13,7 @@ import com.thomazperez.gui.listeners.DataChangeListener;
 import com.thomazperez.gui.util.Alerts;
 import com.thomazperez.gui.util.Utils;
 import com.thomazperez.model.entities.Seller;
+import com.thomazperez.model.services.DepartmentService;
 import com.thomazperez.model.services.SellerService;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -116,7 +117,8 @@ public class SellerListController implements Initializable, DataChangeListener {
 
       SellerFormController controller = loader.getController();
       controller.setSeller(obj);
-      controller.setSellerService(new SellerService());
+      controller.setServices(new SellerService(), new DepartmentService());
+      controller.loadAssociatedObjects();
       controller.subscribeDataChangeListener(this);
       controller.updateFormData();
 
@@ -129,6 +131,7 @@ public class SellerListController implements Initializable, DataChangeListener {
       dialogStage.showAndWait();
 
     } catch (IOException e) {
+      e.printStackTrace();
       Alerts.showAlert("IO Exception", "Error loading view", e.getMessage(),
           AlertType.ERROR);
     }
